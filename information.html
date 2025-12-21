@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <script>
+        function validateForm() {
+            // Get values
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+            var mobile = document.getElementById("mobile").value;
+            var gender = document.querySelector('input[name="gender"]:checked');
+            var color = document.getElementById("color").value;
+
+            // Validation
+            if (name == "") {
+                alert("Please enter your name");
+                return;
+            }
+            if (email == "") {
+                alert("Please enter your email");
+                return;
+            }
+            if (mobile == "") {
+                alert("Please enter your mobile number");
+                return;
+            }
+            if (gender == null) {
+                alert("Please select gender");
+                return;
+            }
+
+            // Display data in textbox (textarea)
+            var result = "Name: " + name + "\n";
+            result += "Email: " + email + "\n";
+            result += "Mobile: " + mobile + "\n";
+            result += "Gender: " + gender.value + "\n";
+            result += "Favourite Color: " + color;
+
+            document.getElementById("resultBox").value = result;
+        }
+    </script>
+</head>
+<body>
+
+<h2>Form with Validation</h2>
+
+<form>
+    Name:<br>
+    <input type="text" id="name"><br><br>
+
+    Email:<br>
+    <input type="email" id="email"><br><br>
+
+    Mobile No.:<br>
+    <input type="text" id="mobile"><br><br>
+
+    Gender:<br>
+    <input type="radio" name="gender" value="Male"> Male<br>
+    <input type="radio" name="gender" value="Female"> Female<br><br>
+
+    Favourite Colour:<br>
+    <input type="color" id="color"><br><br>
+
+    <input type="button" value="Submit" onclick="validateForm()"><br><br>
+
+    <textarea id="resultBox" rows="8" cols="40" placeholder="Entered data will appear here..."></textarea>
+</form>
+
+</body>
+</html>
